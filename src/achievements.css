@@ -3,6 +3,7 @@
 .achievement strong{font-size:12px;font-weight:550;white-space:nowrap}
 .achievement span{font-size:10px;color:#65705c;text-align:right}
 .about-copy,.project{min-width:0}
+.archive-link{margin-right:24px;font-weight:600}
 @media(max-width:600px){
   .about h2{font-size:clamp(44px,15.5vw,62px)}
   .section-heading h2{font-size:clamp(40px,13vw,54px)}

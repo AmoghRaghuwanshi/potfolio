@@ -12,6 +12,7 @@ export const profile = {
   portrait: `${import.meta.env.BASE_URL}portraits/amogh-studio.png`,
   skills: ['C++', 'React', 'Next.js', 'TypeScript', 'AI integration', 'Git & GitHub'],
   achievements: [
+    ['1st place', 'NIRMAAN 2026 · IoT Enabled Smart Devices'],
     ['Top 6 / 90+ teams', 'National Level Ideathon 2K26'],
     ['Runner-up', 'HackFusion college hackathon'],
     ['1st place', 'College Paper Presentation'],

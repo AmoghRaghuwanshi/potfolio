@@ -20,13 +20,17 @@ The portrait in `public/portraits/amogh-studio.png` was generated using the four
 ## Interaction decisions
 
 - Native document scrolling drives a reversible camera journey toward the laptop. No wheel interception or scroll locking.
-- Notebook opens the résumé, folder jumps to projects, and trophy opens achievements. Mobile provides a separate row of touch controls.
+- Notebook opens the résumé, folder jumps to projects, and trophy opens the separate [Milestones page](milestones/index.html). Mobile provides a separate row of touch controls.
 - Screen content wipes into AgriConnect without blending two text layers.
 - The camera adapts to narrow aspect ratios, with scene dimensions explicitly reserved to prevent canvas collapse.
 - Motion toggle and system reduced-motion preference are supported. Toggling motion preserves document height.
 - Rendering pauses offscreen or when the page is hidden. WebGL failures show a portrait fallback with accessible links.
 - Native dialogs support Escape and restore focus. Fonts are self-hosted.
 - The requested rotatable project-device gallery was excluded.
+
+## Milestones
+
+The header, the trophy and the About section link to `/milestones/`. See [Milestones design and maintenance](MILESTONES.md) for the chapter plan, Three.js architecture, and photo upload instructions.
 
 ## Reference and status
 

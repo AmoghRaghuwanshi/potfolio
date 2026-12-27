@@ -18,7 +18,7 @@ document.querySelector('#app').innerHTML = `
   <header class="header">
     <a href="#home" class="wordmark" aria-label="${esc(profile.name)} home">a<span class="mark-dot">.</span></a>
     <span class="header-note">PERSONAL PORTFOLIO <span>© 2026</span></span>
-    <nav aria-label="Main navigation"><a href="#work">Work <sup>01</sup></a><a href="#about">About <sup>02</sup></a><a href="#contact" class="contact-nav">Let’s talk ${arrow}</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work <sup>02</sup></a><a href="#about">About <sup>03</sup></a><a href="./milestones/">Milestones</a><a href="#contact" class="contact-nav">Let’s talk ${arrow}</a></nav>
   </header>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
@@ -55,7 +55,7 @@ document.querySelector('.scene-wrap').innerHTML = `
   <div class="desk-hotspots" aria-label="Explore the desk">
     <a class="desk-hotspot" data-desk="resume" href="${esc(profile.resume)}" target="_blank" rel="noopener" aria-label="Open résumé notebook"><i></i><span>Résumé ↗</span></a>
     <a class="desk-hotspot" data-desk="work" href="#work" aria-label="Explore project folder"><i></i><span>Projects ↗</span></a>
-    <button class="desk-hotspot" data-desk="awards" aria-label="Open achievement trophy"><i></i><span>Milestones ↗</span></button>
+    <a class="desk-hotspot" data-desk="awards" href="./milestones/" aria-label="Explore milestones"><i></i><span>Milestones ↗</span></a>
   </div>`;
 stage.insertAdjacentHTML('beforeend', `
   <div class="desk-toolbar"><span class="desk-kicker">THE PERSONAL STUDIO / 2026</span><a href="#work">Skip to work ↓</a></div>
@@ -76,8 +76,7 @@ awards.className = 'achievements';
 awards.setAttribute('aria-label', 'Achievements');
 awards.innerHTML = (profile.achievements || []).map(([result,event]) => `<div class="achievement"><strong>${esc(result)}</strong><span>${esc(event)}</span></div>`).join('');
 document.querySelector('.about-copy .skills').after(awards);
-document.querySelector('nav a[href="#work"] sup').textContent = '02';
-document.querySelector('nav a[href="#about"] sup').textContent = '03';
+awards.insertAdjacentHTML('afterend', '<a class="text-link archive-link" href="./milestones/">Explore all milestones ↗</a>');
 
 const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 let motion = !media.matches;
@@ -144,7 +143,6 @@ function openDetails(p,trigger) {
   dialog.showModal();
 }
 document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>openDetails(projects[Number(button.dataset.project)],button)));
-document.querySelector('[data-desk="awards"]').addEventListener('click',event=>openDetails({title:'Small wins. Forward motion.',type:'MILESTONES / ALWAYS LEARNING',description:'Every competition is an opportunity to build, collaborate, and learn. These are a few moments from that journey.',tags:profile.achievements.map(([result,name])=>`${result} — ${name}`),url:''},event.currentTarget));
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if(event.target === dialog) {const r=dialog.getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) dialog.close();} });
 dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
